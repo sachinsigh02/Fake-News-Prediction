@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Fake News Prediction</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f4f9; text-align: center; padding: 50px; }
+    h1 { color: #333; }
+    textarea { width: 80%; height: 150px; padding: 10px; border-radius: 8px; border: 1px solid #ccc; }
+    button { padding: 10px 20px; margin-top: 20px; border: none; border-radius: 5px;
+             background: #007BFF; color: white; cursor: pointer; }
+    button:hover { background: #0056b3; }
+    .result { margin-top: 20px; font-size: 20px; font-weight: bold; }
+    .input-preview { margin-top: 15px; font-style: italic; color: #555; }
+  </style>
+</head>
+<body>
+  <h1>📰 Fake News Prediction System</h1>
+
+  <form action="/predict" method="POST">
+    <textarea name="news" placeholder="Paste news text here..."></textarea><br>
+    <button type="submit">Check News</button>
+  </form>
+
+  {% if prediction %}
+  <div class="result">{{ prediction }}</div>
+  <div class="input-preview">Your input: "{{ user_input }}"</div>
+  {% endif %}
+
+</body>
+</html>
